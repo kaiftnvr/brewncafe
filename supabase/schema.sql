@@ -5,7 +5,7 @@ create table requests(
  kind text not null check(kind in ('table','event')),
  name text not null check(length(name)<=80), phone text not null check(length(phone)<=20),
  date date not null, time text, type text,
- guests int not null check(guests between 1 and 100),
+ guests int check(guests between 1 and 100),
  notes text check(length(notes)<=500), ok boolean not null default false);
 create function is_admin() returns boolean language sql stable security definer set search_path=public
  as $$ select exists(select 1 from admins where user_id=auth.uid()) $$;
